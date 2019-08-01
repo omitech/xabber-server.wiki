@@ -2,6 +2,7 @@
 Xabber server use Postgresql database.
 
 `apt-get update`
+
 `apt-get install postgresql postgresql-contrib`
 
 ## Prepare database
