@@ -16,6 +16,7 @@ Or install Xabber server as a superuser:
 `sudo ./xabberserver_installer.bin`
 
 If Xabber server installation process started without root permission, files unpacks into your home directory.
+
 Other installation steps performed at web console, placed on address `http://yourdomain.com:8000` or `http://your_server_ip:8000`
 
 ## PostgreSQL installation
