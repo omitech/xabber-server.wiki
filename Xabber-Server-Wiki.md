@@ -1,3 +1,3 @@
 Welcome to the xabber-server wiki!
 
-Installation instructions can be found [here](/Installation/)
+Installation instructions can be found [here](Installation/)
