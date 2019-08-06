@@ -79,6 +79,15 @@ After you need to create symlinks to Let's Encrypt certificate:
 
 Ensure, what Xabber Server has access to certs. Change permissions for folders of letsencrypt:
 
+`find /etc/letsencrypt/ -type d -exec chmod 755 {} \;`
+
+Change permissions for *.pem files:
+
+`find /etc/letsencrypt/archive/ -type f -exec chmod 644 {} \;`
+
+Ensure, what your Xabber Server user can access files:
+
+`chown -R xabberserver:xabberserver /opt/xabberserver/xabberserver/certs/`
 
 ## Set up Xabber Server
 Subsequent installation steps are done via a web console, located at `http://yourdomain.com:8000` or `http://your_server_ip:8000` address.
