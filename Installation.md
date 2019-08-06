@@ -39,6 +39,81 @@ Create database:
 
 You will need this information later when configuring database connection.
 
+## Configuring WebServer for Xabber Server UI
+To access Xabber Server UI on http://yourdomain.com you need to install some of webservers and configure it to work properly with Xabber Server UI.
+
+### Apache
+
+#### Installing Apache
+Install the Apache webserver and the necessary modules.
+
+`sudo apt update`
+
+`sudo apt install apache2`
+
+Enable modules:
+
+`sudo a2enmod headers proxy proxy_http ssl proxy_wstunnel rewrite`
+
+Disable the placeholder site that comes with Apache:
+
+`sudo a2dissite 000-default.conf`
+
+#### Setting Apache
+
+Create a file /etc/apache2/sites-available/001-site.conf with the following contents, replacing your.site.com with the DNS name of your site. This site will simply redirect all traffic from port 80 (HTTP) to port 443 (HTTPS).
+
+`<VirtualHost *:80>`
+
+`ServerName your.site.com`
+
+`Redirect / https://your.site.com/`
+
+`</VirtualHost>`
+
+Create a file /etc/apache2/sites-available/001-site-ssl.conf with the following contents, replacing your.site.com with the DNS name of your site and /path/to/your/ssl-keys/ with the path to your SSL keys. This site will listen on port 443 (HTTPS), decrypt the connection, and pass on the HTTP requests to backend.
+
+`<VirtualHost *:443>`
+
+  `ServerName your.site.com`
+ 
+  `ProxyRequests Off`
+
+  `ProxyPreserveHost Off`
+ 
+  `SSLEngine On`
+ 
+  `# Proxy Websocket requests`
+
+  `RewriteEngine On`
+
+  `RewriteCond %{HTTP:Connection} Upgrade [NC]`
+
+  `RewriteCond %{HTTP:Upgrade} websocket [NC]`
+
+  `RewriteRule /(.*) ws://localhost:8000/  [P,L]`
+ 
+  `# Proxy HTTP requests`
+
+  `ProxyPass / http://localhost:8000/`
+
+  `ProxyPassReverse / http://localhost:8000/`
+ 
+  `SSLCertificateFile /path/to/your/ssl-keys/seeq-cert.pem`
+
+  `SSLCertificateKeyFile /path/to/your/ssl-keys/seeq-key.pem`
+ 
+`</VirtualHost>`
+
+Enable both of the new sites:
+
+`sudo a2ensite 001-site.conf`
+
+`sudo a2ensite 001-site-ssl.conf`
+
+`sudo service apache2 restart`
+
+
 ## Configuring HTTPS
 To enable all server's features - you need to ensure, that you have a valid ssl certificate.
 If you don't have it - you can obtain free Let's Encrypt certificate. Read the following manual to obtain it.
