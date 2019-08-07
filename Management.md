@@ -36,7 +36,6 @@ Restart server:
 
 `service.sh restart`
 
-
 To check server status:
 
 `service.sh status`
