@@ -99,9 +99,9 @@ Create a file /etc/apache2/sites-available/001-site-ssl.conf with the following 
 
   `ProxyPassReverse / http://localhost:8000/`
  
-  `SSLCertificateFile /path/to/your/ssl-keys/seeq-cert.pem`
+  `SSLCertificateFile /path/to/your/ssl-keys/site-cert.pem`
 
-  `SSLCertificateKeyFile /path/to/your/ssl-keys/seeq-key.pem`
+  `SSLCertificateKeyFile /path/to/your/ssl-keys/site-key.pem`
  
 `</VirtualHost>`
 
