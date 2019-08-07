@@ -9,3 +9,25 @@ Start server:
 `systemctl start xabberserver.service`
 
 Stop server:
+
+`systemctl stop xabberserver.service`
+
+Restart server:
+
+`systemctl restart xabberserver.service`
+
+## Locally
+
+If you install server into your home path locally. You can manage server using `service.sh`. You will find this script at `/home/your_user/xabberserver/xmppserverui/` directory.
+
+Start server:
+
+`service.sh start`
+
+Stop server:
+
+`service.sh stop`
+
+Restart server:
+
+`service.sh restart`
