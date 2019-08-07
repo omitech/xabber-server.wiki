@@ -16,6 +16,10 @@ Restart server:
 
 `systemctl restart xabberserver.service`
 
+To check server status:
+
+`systemctl status xabberserver.service`
+
 ## Locally
 
 If you install server into your home path locally. You can manage server using `service.sh`. You will find this script at `/home/your_user/xabberserver/xmppserverui/` directory.
@@ -31,3 +35,8 @@ Stop server:
 Restart server:
 
 `service.sh restart`
+
+
+To check server status:
+
+`service.sh status`
