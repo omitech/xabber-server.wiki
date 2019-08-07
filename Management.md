@@ -26,16 +26,16 @@ If you install server into your home path locally. You can manage server using `
 
 Start server:
 
-`service.sh start`
+`./service.sh start`
 
 Stop server:
 
-`service.sh stop`
+`./service.sh stop`
 
 Restart server:
 
-`service.sh restart`
+`./service.sh restart`
 
 To check server status:
 
-`service.sh status`
+`./service.sh status`
