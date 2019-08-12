@@ -61,11 +61,11 @@ Disable the placeholder site that comes with Apache:
 
 #### Setting Apache
 
-Create a file /etc/apache2/sites-available/001-site.conf with the following contents, replacing your.site.com with the DNS name of your site. This site will simply redirect all traffic from port 80 (HTTP) to port 443 (HTTPS).
+Create a file /etc/apache2/sites-available/001-site.conf with the following contents, replacing *your.site.com* with the DNS name of your site. This site will simply redirect all traffic from port 80 (HTTP) to port 443 (HTTPS).
 
 `<VirtualHost *:80>`
 
-`ServerName your.site.com`
+`ServerName *your.site.com*`
 
 `Redirect / https://your.site.com/`
 
@@ -75,7 +75,7 @@ Create a file /etc/apache2/sites-available/001-site-ssl.conf with the following 
 
 `<VirtualHost *:443>`
 
-  `ServerName your.site.com`
+  `ServerName *your.site.com*`
  
   `ProxyRequests Off`
 
