@@ -163,8 +163,8 @@ Create a file /etc/apache2/sites-available/001-site-ssl.conf with the following 
     ProxyPass / http://localhost:8000/
     ProxyPassReverse / http://localhost:8000/
  
-    SSLCertificateFile /etc/letsencrypt/your.site.com/cert.pem
-    SSLCertificateKeyFile /etc/letsencrypt/your.site.com/privkey.pem
+    SSLCertificateFile /etc/letsencrypt/live/your.site.com/cert.pem
+    SSLCertificateKeyFile /etc/letsencrypt/live/your.site.com/privkey.pem
 
     </VirtualHost>
 
