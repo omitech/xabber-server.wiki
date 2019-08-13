@@ -39,82 +39,7 @@ Create database:
 
 You will need this information later when configuring database connection.
 
-## Configuring WebServer for Xabber Server UI
-To access Xabber Server UI on http://yourdomain.com you need to install some of webservers and configure it to work properly with Xabber Server UI.
-
-### Apache
-
-#### Installing Apache
-Install the Apache webserver and the necessary modules.
-
-`sudo apt update`
-
-`sudo apt install apache2`
-
-Enable modules:
-
-`sudo a2enmod headers proxy proxy_http ssl proxy_wstunnel rewrite`
-
-Disable the placeholder site that comes with Apache:
-
-`sudo a2dissite 000-default.conf`
-
-#### Setting Apache
-
-Create a file /etc/apache2/sites-available/001-site.conf with the following contents, replacing your.site.com with the DNS name of your site. This site will simply redirect all traffic from port 80 (HTTP) to port 443 (HTTPS).
-
-`<VirtualHost *:80>`
-
-`ServerName your.site.com`
-
-`Redirect / https://your.site.com/`
-
-`</VirtualHost>`
-
-Create a file /etc/apache2/sites-available/001-site-ssl.conf with the following contents, replacing your.site.com with the DNS name of your site and /path/to/your/ssl-keys/ with the path to your SSL keys. This site will listen on port 443 (HTTPS), decrypt the connection, and pass on the HTTP requests to backend.
-
-`<VirtualHost *:443>`
-
-  `ServerName your.site.com`
- 
-  `ProxyRequests Off`
-
-  `ProxyPreserveHost Off`
- 
-  `SSLEngine On`
- 
-  `# Proxy Websocket requests`
-
-  `RewriteEngine On`
-
-  `RewriteCond %{HTTP:Connection} Upgrade [NC]`
-
-  `RewriteCond %{HTTP:Upgrade} websocket [NC]`
-
-  `RewriteRule /(.*) ws://localhost:8000/  [P,L]`
- 
-  `# Proxy HTTP requests`
-
-  `ProxyPass / http://localhost:8000/`
-
-  `ProxyPassReverse / http://localhost:8000/`
- 
-  `SSLCertificateFile /path/to/your/ssl-keys/site-cert.pem`
-
-  `SSLCertificateKeyFile /path/to/your/ssl-keys/site-key.pem`
- 
-`</VirtualHost>`
-
-Enable both of the new sites:
-
-`sudo a2ensite 001-site.conf`
-
-`sudo a2ensite 001-site-ssl.conf`
-
-`sudo service apache2 restart`
-
-
-## Configuring HTTPS
+## Configuring SSL
 To enable all server's features - you need to ensure, that you have a valid ssl certificate.
 If you don't have it - you can obtain free Let's Encrypt certificate. Read the following manual to obtain it.
 ### Step 1
@@ -130,13 +55,35 @@ For other system you can find installation tips on official website of Certbot:
 https://certbot.eff.org/
 
 ### Step 2
+#### Without webserver
 Now it's time to obtain certificate. If you don't have any webserver, running on your host machine, use standalone option to obtain certificate:
 
 `sudo certbot certonly --standalone`
 
+#### With webserver
+
 If you have a webserver and you don't want to stop it, use:
 
 `sudo certbot certonly --webroot`
+
+##### Configuring webroot
+###### Apache
+If you are using apache - create file `/etc/apache2/conf-available/letsencrypt.conf`:
+
+     Alias /.well-known/acme-challenge/ "/var/www/html/.well-known/acme-challenge/"
+     <Directory "/var/www/html/">
+     AllowOverride None
+     Options MultiViews Indexes SymLinksIfOwnerMatch IncludesNoExec
+     Require method GET POST OPTIONS
+     </Directory>
+
+After you need to enable config
+
+`sudo a2enconf letsencrypt`
+
+And reload apache
+
+`sudo systemctl reload apache2`
 
 For more information https://certbot.eff.org/
 
@@ -163,6 +110,71 @@ Change permissions for *.pem files:
 Ensure, what your Xabber Server user can access files:
 
 `chown -R xabberserver:xabberserver /opt/xabberserver/xabberserver/certs/`
+
+After you need to restart service:
+
+`sudo systemctl restart xabberserver.service`
+
+## Configuring WebServer for Xabber Server UI
+To access Xabber Server UI on http://yourdomain.com you need to install some of webservers and configure it to work properly with Xabber Server UI.
+
+### Apache
+
+#### Installing Apache
+Install the Apache webserver and the necessary modules.
+
+`sudo apt update`
+
+`sudo apt install apache2`
+
+Enable modules:
+
+`sudo a2enmod headers proxy proxy_http ssl proxy_wstunnel rewrite`
+
+Disable the placeholder site that comes with Apache:
+
+`sudo a2dissite 000-default.conf`
+
+#### Setting Apache
+
+Create a file /etc/apache2/sites-available/001-site.conf with the following contents, replacing your.site.com with the DNS name of your site. This site will simply redirect all traffic from port 80 (HTTP) to port 443 (HTTPS).
+
+    <VirtualHost *:80>
+    ServerName your.site.com
+    Redirect / https://your.site.com/
+    </VirtualHost>
+
+Create a file /etc/apache2/sites-available/001-site-ssl.conf with the following contents, replacing your.site.com with the DNS name of your site and /path/to/your/ssl-keys/ with the path to your SSL keys. This site will listen on port 443 (HTTPS), decrypt the connection, and pass on the HTTP requests to backend.
+
+    <VirtualHost *:443>
+    ServerName your.site.com
+    ProxyRequests Off
+    ProxyPreserveHost Off
+    SSLEngine On
+ 
+    # Proxy Websocket requests
+    RewriteEngine On
+    RewriteCond %{HTTP:Connection} Upgrade [NC]
+    RewriteCond %{HTTP:Upgrade} websocket [NC]
+    RewriteRule /(.*) ws://localhost:8000/  [P,L]
+ 
+    # Proxy HTTP requests
+
+    ProxyPass / http://localhost:8000/
+    ProxyPassReverse / http://localhost:8000/
+ 
+    SSLCertificateFile /etc/letsencrypt/your.site.com/cert.pem
+    SSLCertificateKeyFile /etc/letsencrypt/your.site.com/privkey.pem
+
+    </VirtualHost>
+
+Enable both of the new sites:
+
+`sudo a2ensite 001-site.conf`
+
+`sudo a2ensite 001-site-ssl.conf`
+
+`sudo service apache2 restart`
 
 ## Set up Xabber Server
 Subsequent installation steps are done via a web console, located at `http://yourdomain.com:8000` or `http://your_server_ip:8000` address.
