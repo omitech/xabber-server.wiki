@@ -1,0 +1,1 @@
+QUick installation wiki page
