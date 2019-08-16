@@ -1,5 +1,5 @@
 ## Xabber server installation
-Download lastest Xabber server installer:
+Download lastest **Xabber Server installer**:
 
 `wget https://www.xabber.com/xabberserver/releases/xabberserver_installer.bin`
 
@@ -7,15 +7,15 @@ Make installer executable:
 
 `chmod +x xabberserver_installer.bin`
 
-Run installer from user:
-
-`./xabberserver_installer.bin`
-
-Or install Xabber server as a superuser:
+Install Xabber server as a **superuser** (recommended):
 
 `sudo ./xabberserver_installer.bin`
 
-If Xabber server installation process was started without root permission, files are unpacked into user home directory.
+Or run installer from user:
+
+`./xabberserver_installer.bin`
+
+_If Xabber Server installation process starts without root permission, files are unpacked into user home directory._
 
 ## Database installation
 Xabber server uses [PostgreSQL](https://www.postgresql.org/) database. To install it, run the following commands:
@@ -40,8 +40,9 @@ Create database:
 You will need this information later when configuring database connection.
 
 ## Configuring SSL
-To enable all server's features - you need to ensure, that you have a valid ssl certificate.
-If you don't have it - you can obtain free Let's Encrypt certificate. Read the following manual to obtain it.
+To enable all features of Xabber Server you need provide a valid SSL certificate.
+If you don't have one, you can obtain a free **Let's Encrypt** certificate. To do it, use instruction below.
+
 ### Step 1
 
 Install certbot on you server. If you have fresh version of Ubuntu or Debian:
