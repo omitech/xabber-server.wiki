@@ -21,7 +21,7 @@ There are two types of installation available for Xabber Server:
 1. **[[Quick Installation|Quick Installation]]** &mdash; for a very quick installation on fresh GNU/Linux servers. Quick Installation requires some DNS records to be pre-configured prior to installation. 
 2. **[[Advanced Installation|Installation]]** &mdash; This installation type is for users who know their way around Linux system. You'll be able to manually choose installation path, set up database, etc. 
 
-For a rare necessity to remove Xabber Server from a system, [[Deinstallation|Deinstallation]] instruction is also available. 
+For a rare necessity to remove Xabber Server from a system, **[[Deinstallation|Deinstallation]]** instruction is also available. 
 
 ## Management
 
