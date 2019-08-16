@@ -1,2 +1,2 @@
 can they ever be nested at all?
-[link text](/level2/)
+[link text](../level2/)
