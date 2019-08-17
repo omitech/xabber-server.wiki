@@ -1,5 +1,6 @@
-# Custom sidebar
+# Contents
 
-* [[Installation|Installation]]
 * [[Quick Installation|Quick-Installation]]
+* [[Installation|Installation]]
+* [[Deinstallation|Deinstallation]]
 * [[Management instruction|Management]]
