@@ -1,6 +1,9 @@
 # Contents
 
-* [[Quick Installation|Quick-Installation]]
-* [[Installation|Installation]]
-* [[Deinstallation|Deinstallation]]
-* [[Management instruction|Management]]
+* [[Home|Home]]
+  * Installation
+    * [[Quick|Quick-Installation]]
+    * [[Advanced|Installation]]
+    * [[Deinstallation|Deinstallation]]
+  * Management
+    * [[Basic operations|Management]]
