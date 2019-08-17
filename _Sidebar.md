@@ -1,3 +1,5 @@
 # Custom sidebar
 
-[Installation](/Installation/)
+[[Installation|Installation]]
+
+[[Quick Installation|Quick-Installation]]
