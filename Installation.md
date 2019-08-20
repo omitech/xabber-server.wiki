@@ -149,21 +149,16 @@ Create a file /etc/apache2/sites-available/001-site-ssl.conf with the following 
 
     <VirtualHost *:443>
     ServerName your.site.com
-    ProxyRequests Off
-    ProxyPreserveHost Off
-    SSLEngine On
- 
-    # Proxy Websocket requests
-    RewriteEngine On
-    RewriteCond %{HTTP:Connection} Upgrade [NC]
-    RewriteCond %{HTTP:Upgrade} websocket [NC]
-    RewriteRule /(.*) ws://localhost:8000/  [P,L]
- 
-    # Proxy HTTP requests
+
+    ProxyPreserveHost On
+
+    ProxyPass        /upload  http://127.0.0.1:5280/upload/
+    ProxyPassReverse /upload  http://127.0.0.1:5280/upload/
 
     ProxyPass / http://localhost:8000/
     ProxyPassReverse / http://localhost:8000/
  
+    SSLEngine On
     SSLCertificateFile /etc/letsencrypt/live/your.site.com/cert.pem
     SSLCertificateKeyFile /etc/letsencrypt/live/your.site.com/privkey.pem
 
