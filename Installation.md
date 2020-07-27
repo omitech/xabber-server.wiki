@@ -119,6 +119,26 @@ After you need to restart service:
 ## Configuring WebServer for Xabber Server UI
 To access Xabber Server UI on http://yourdomain.com you need to install some of webservers and configure it to work properly with Xabber Server UI.
 
+### Configuring WebUI
+To setup Xabber Server UI component you need to add and change file /etc/xabber/xabber_server.ini
+
+`  [panel]`
+
+  `ip = 0.0.0.0`
+
+  `port = 8000`
+
+  `daemon = no`
+
+  `pid_file = /opt/xabberserver/xabberserver/xabber_server.pid`
+
+  `workers = 3`
+
+  `debug = no`
+
+  `log_dir =`
+
+
 ### Apache
 
 #### Installing Apache
