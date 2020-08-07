@@ -1,8 +1,6 @@
-Use the new version of the script to update the server.
+Use the current version of the script to update the server - https://www.xabber.com/xabberserver/releases/xabberserver_installer.bin
 
-During the update please ensure that you turn off all services connected to the Xabber Server.
-
-
+Before the update please ensure that you turn off all services connected to the Xabber Server. 
 
 `sudo systemctl stop xabberserver`
 
@@ -19,3 +17,17 @@ In case if it is some processes - you can kill them with following command:
 You can also stop all processes connected with Xabber Server, if you are sure that it will not affect other services:
 
 `sudo killall -9 -u xabberserver`
+
+Download the latest **Xabber Server installer**:
+
+`wget https://www.xabber.com/xabberserver/releases/xabberserver_installer.bin`
+
+Make installer executable:
+
+`chmod +x xabberserver_installer.bin`
+
+Run script as a **superuser** (recommended):
+
+`sudo ./xabberserver_installer.bin`
+
+Choose update option in the script menu
