@@ -31,3 +31,9 @@ Run script as a **superuser** (recommended):
 `sudo ./xabberserver_installer.bin`
 
 Choose update option in the script menu
+
+![Update option](https://github.com/redsolution/xabber-server/blob/master/update_menu.png)
+
+To ensure that your Xabber Server updated correctly check log of systemctl:
+
+`sudo systemctl status xabberserver`
