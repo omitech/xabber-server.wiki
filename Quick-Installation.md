@@ -1,5 +1,5 @@
 ## Quick installation
-Download lastest **Xabber Server installer**:
+Download the latest **Xabber Server installer**:
 
 `wget https://www.xabber.com/xabberserver/releases/xabberserver_installer.bin`
 
