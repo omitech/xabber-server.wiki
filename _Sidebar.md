@@ -7,3 +7,4 @@
     * [[Deinstallation|Deinstallation]]
   * Management
     * [[Basic operations|Management]]
+    * [[Updating Xabber Server|Management]]
