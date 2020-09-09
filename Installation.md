@@ -41,7 +41,7 @@ You will need this information later when configuring database connection.
 
 ## Configuring SSL
 
-[Apache](https://github.com/redsolution/xabber-server/wiki/Installing-Apache)
+[Apache](https://github.com/redsolution/xabber-server/wiki/Installation-with-Apache)
 
 Nginx
 
