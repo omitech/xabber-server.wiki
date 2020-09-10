@@ -40,6 +40,7 @@ Create database:
 You will need this information later when configuring database connection.
 
 ## Configuring SSL
+Depending on your system configuration - you need to choose from following ways of installation:
 
 [Apache](https://github.com/redsolution/xabber-server/wiki/Installation-with-Apache)
 
