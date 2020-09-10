@@ -1,4 +1,3 @@
-### Installing SSL certificate into Xabber Server
 
 After you obtain your certificate - you need to copy certificate to installation directory. By default Xabber Server will be installed into /opt/xabberserver/xabberserver/.
 
