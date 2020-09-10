@@ -63,4 +63,5 @@ https://certbot.eff.org/
 
 ### Obtaining certificate
 `sudo certbot --apache`
+
 [Installing SSL certificate into Xabber Server](https://github.com/redsolution/xabber-server/wiki/Installing-SSL-certificate-into-Xabber-Server)
