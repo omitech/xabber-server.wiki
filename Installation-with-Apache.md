@@ -22,6 +22,29 @@ Create a file /etc/apache2/sites-available/001-site.conf with the following cont
     Redirect / https://your.site.com/
     </VirtualHost>
 
+Enable config:
+
+`sudo a2ensite 001-site.conf`
+
+`sudo service apache2 reload`
+
+### Installing certbot
+
+Install certbot on you server. If you have fresh version of Ubuntu or Debian:
+
+`sudo apt-get update`
+
+`sudo apt-get install certbot python-certbot-apache`
+
+For other system you can find installation tips on official website of Certbot:
+
+https://certbot.eff.org/
+
+### Obtaining certificate
+`sudo certbot --apache`
+
+### Setting ssl for Apache
+
 Create a file /etc/apache2/sites-available/001-site-ssl.conf with the following contents, replacing your.site.com with the DNS name of your site and /path/to/your/ssl-keys/ with the path to your SSL keys. This site will listen on port 443 (HTTPS), decrypt the connection, and pass on the HTTP requests to backend.
 
     <VirtualHost *:443>
@@ -41,27 +64,10 @@ Create a file /etc/apache2/sites-available/001-site-ssl.conf with the following 
 
     </VirtualHost>
 
-Enable both of the new sites:
-
-`sudo a2ensite 001-site.conf`
+Enable config with ssl:
 
 `sudo a2ensite 001-site-ssl.conf`
 
 `sudo service apache2 restart`
-
-### Installing certbot
-
-Install certbot on you server. If you have fresh version of Ubuntu or Debian:
-
-`sudo apt-get update`
-
-`sudo apt-get install certbot python-certbot-apache`
-
-For other system you can find installation tips on official website of Certbot:
-
-https://certbot.eff.org/
-
-### Obtaining certificate
-`sudo certbot --apache`
 
 [Installing SSL certificate into Xabber Server](https://github.com/redsolution/xabber-server/wiki/Installing-SSL-certificate-into-Xabber-Server)
