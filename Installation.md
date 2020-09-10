@@ -44,7 +44,7 @@ Depending on your system configuration - you need to choose from following ways 
 
 [Apache](https://github.com/redsolution/xabber-server/wiki/Installation-with-Apache)
 
-Nginx
+[Nginx](https://github.com/redsolution/xabber-server/wiki/Installation-with-Nginx)
 
 [Without webserver](https://github.com/redsolution/xabber-server/wiki/Installation-without-webserver)
 
