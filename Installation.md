@@ -45,7 +45,7 @@ You will need this information later when configuring database connection.
 
 Nginx
 
-Without webserver
+[Without webserver](https://github.com/redsolution/xabber-server/wiki/Installation-without-webserver)
 
 
 
