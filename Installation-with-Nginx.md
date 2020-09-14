@@ -40,8 +40,6 @@ Obtaining a certificate:
 
 `certbot --nginx -d your.site.com`
 
-**Notice:** You can set up redirection during obtaining certificate.
-
 ### Setting Nginx to work with SSL
 
 Change your /etc/nginx/sites-available/001-site.conf to following:
