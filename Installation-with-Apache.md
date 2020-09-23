@@ -15,6 +15,19 @@ Disable the placeholder site that comes with Apache:
 
 ### Setting Apache
 
+Create config file `/etc/apache2/conf-available/letsencrypt.conf`:
+
+     Alias /.well-known/acme-challenge/ "/var/www/html/.well-known/acme-challenge/"
+     <Directory "/var/www/html/">
+     AllowOverride None
+     Options MultiViews Indexes SymLinksIfOwnerMatch IncludesNoExec
+     Require method GET POST OPTIONS
+     </Directory>
+
+After you need to enable config
+
+`sudo a2enconf letsencrypt`
+
 Create a file /etc/apache2/sites-available/001-site.conf with the following contents, replacing your.site.com with the DNS name of your site. This site will simply redirect all traffic from port 80 (HTTP) to port 443 (HTTPS).
 
     <VirtualHost *:80>
